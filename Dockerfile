@@ -4,7 +4,7 @@
 # Base pinned by exact Node version + digest (pazka/hosh-management#5, CVE-2026-111497);
 # Dependabot (docker ecosystem) bumps tag and digest together. CI and release.yml run
 # scripts/check-node-version.sh on the built image before anything is pushed.
-FROM node:26.14.0-slim@sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389 AS build
+FROM node:26.15.0-slim@sha256:d1bc497dd8ceb2b022365a924f667bca16d1cfe64079911ede70f426a8346818 AS build
 WORKDIR /app
 # .npmrc (ignore-scripts=true) is copied so the build install also runs with
 # lifecycle scripts disabled. Native deps (sharp, @node-rs/argon2) ship prebuilt
@@ -18,7 +18,7 @@ COPY src ./src
 RUN npm run build
 
 # ---- runtime stage: production deps only, non-root ----
-FROM node:26.14.0-slim@sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389 AS runtime
+FROM node:26.15.0-slim@sha256:d1bc497dd8ceb2b022365a924f667bca16d1cfe64079911ede70f426a8346818 AS runtime
 ENV NODE_ENV=production
 # the `version` field of every log line (release.yml passes the release tag)
 ARG VERSION=dev
