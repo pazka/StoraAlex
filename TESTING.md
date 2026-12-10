@@ -81,6 +81,11 @@ Existing behaviour tests (`api`, `data`, `images`, `users`) plus `test/upgrade.t
   (and `TRUST_PROXY=<n>` really makes `req.ip` the client n hops back),
   `__Host-` cookie with HttpOnly/Secure/SameSite=Strict/no Domain, signed; CSP header.
 - **Sheet mirror unconfigured** — boots, status 200, export 501, stays healthy.
+- **Rate limits** (`test/ratelimit.test.ts`, `@fastify/rate-limit`) — login and first-run setup:
+  10 per 15 minutes per client, the 11th answers 429 with `retry-after` (even with the right
+  password), another client and the other routes are not affected; `/api/resolve`: 120 per
+  minute; everything else: 300 per minute per client, `/healthz` included; the auth gate's 401
+  comes before the limiter's 429; `x-ratelimit-limit` / `-remaining` on every answer.
 
 `scripts/smoke.sh` (against the built image): read-only rootfs + `cap_drop ALL` +
 `no-new-privileges`, non-root, HEALTHCHECK healthy, SPA served (hashed bundle,
